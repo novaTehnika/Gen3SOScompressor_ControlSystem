@@ -214,8 +214,8 @@ the reference for each) and confirm:
       procedure ("Paused: Slave fault N"), Resume refused until the reset
       has gone through, then the step issued again; the delivery step
       ending at the end of travel with its note. Tune `PUSH_SPEED`,
-      `SALINE_PUSH_MAX` and `HOSE_PUSH_MAX` in `sopProcedure.m` against the
-      stopcock and the hose, and the oxygen loading pressure default
+      `PUSH_GUARD`, `HOSE_SPEED` and `HOSE_FILL` in `sopProcedure.m`
+      against the stopcock and the hose, and the oxygen loading pressure default
       against the regulator.
 - [ ] Walk the SOP procedure on the lab PC with water: the second button
       reading "Skip Homing" and jumping to the flush; the hose fill at
