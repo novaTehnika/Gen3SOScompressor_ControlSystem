@@ -213,10 +213,20 @@ the reference for each) and confirm:
       the held pressure label in the unit; a slave fault pausing the
       procedure ("Paused: Slave fault N"), Resume refused until the reset
       has gone through, then the step issued again; the delivery step
-      ending at the end of travel with its note. Tune `PUSH_SPEED` and
-      `PUSH_PRESSURE_MAX` in `sopProcedure.m` against the real discharge
-      line, and the oxygen loading pressure default against the
-      regulator.
+      ending at the end of travel with its note. Tune `PUSH_SPEED`,
+      `PUSH_GUARD`, `HOSE_SPEED` and `HOSE_FILL` in `sopProcedure.m`
+      against the stopcock and the hose, and the oxygen loading pressure default
+      against the regulator.
+- [ ] Walk the SOP procedure on the lab PC with water: the second button
+      reading "Skip Homing" and jumping to the flush; the hose fill at
+      `HOSE_SPEED` reaching the needle with `HOSE_FILL`, and the pressure
+      it builds across the orifices; the physical emergency stop during
+      "Vent and free the chamber" (whether the procedure pauses and what
+      has to be reset before Resume). The pushes out of the stopcock
+      pause above `PUSH_GUARD` (0.5 atm gauge), but the engine sees the
+      pressure only at the app's poll: against a blocked outlet with a
+      liquid-full chamber the pressure overshoots it, and only the
+      slave's ceiling bounds it.
 - [ ] Relaunch the operator app and check the new speed control (percent field and presets).
       Outside a procedure the trace's `salineVolume_mL` and `oxygenRatio`
       hold the `buildShell` defaults (`masterConfig.m`: 343 mL, 1.0).
@@ -497,7 +507,11 @@ specified here; the implementation plan decides the files.
       of 0.2 mm (Cv about 0.0013, five seconds to fill the hose) opened
       ahead of the ball valve (`study_hose_opening.py`). The purge must
       carry the slug that degassed entering the hose, 4 to 6 mL behind
-      the 58 mL of virgin saline.
+      the 58 mL of virgin saline. Opened slowly by hand and stopped as
+      soon as it cracks, the proximal valve has given opening dips under
+      10 atm at 100 atm in a bench capture, against the model's drop to
+      4.3 MPa for an opening in one scan; find the capture and compare it
+      with `study_hose_opening.py`.
 - [ ] The hose model's inputs that only the procedure can give: whether
       the whole 58 mL is purged, the pause between purge and delivery,
       whether the tube drains in it (`Scenario.tube_refills` in
